@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalfaNet RADIUS — Admin Panel</title>
+<meta name="description" content="SalfaNet RADIUS — Sistem billing & manajemen RADIUS modern untuk ISP / RT-RW Net (PPPoE, Hotspot, Tagihan, Voucher, Jaringan).">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+<!-- ================= LOGIN ================= -->
+<div id="login" class="login" hidden>
+  <div class="login-card">
+    <div class="login-box">
+      <div class="login-logo" id="loginLogo"></div>
+      <div class="login-title">SalfaNet RADIUS</div>
+      <div class="login-sub">Masuk ke Panel Admin ISP — PPPoE &amp; Hotspot Billing</div>
+      <form id="loginForm" autocomplete="off">
+        <div class="fld">
+          <label class="lbl" for="lgUser">Username</label>
+          <input class="inp" id="lgUser" type="text" placeholder="superadmin" value="">
+        </div>
+        <div class="fld">
+          <label class="lbl" for="lgPass">Password</label>
+          <input class="inp" id="lgPass" type="password" placeholder="••••••••" value="">
+        </div>
+        <div class="row-b" style="margin:4px 0 18px">
+          <label class="row" style="gap:9px;font-size:13px;cursor:pointer"><span class="switch"><input type="checkbox" id="lgRemember" checked><span></span></span> Ingat saya</label>
+          <a href="#" onclick="return false" class="small" style="font-weight:500" id="lgForgot">Lupa password?</a>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" id="lgBtn">Masuk ke Dashboard</button>
+      </form>
+      <div class="sep"></div>
+      <div class="xs muted" style="text-align:center">Akun demo: <b class="mono">superadmin</b> / <b class="mono">admin123</b></div>
+    </div>
+    <div class="login-foot">© 2026 SalfaNet Networks · RADIUS v5.21.0 · Modern UI Edition</div>
+  </div>
+</div>
+
+<!-- ================= APP ================= -->
+<div id="appRoot" hidden>
+  <aside class="sb" id="sb" aria-label="Menu navigasi">
+    <div class="sb-head">
+      <div class="sb-logo" id="sbLogo"></div>
+      <div class="sb-brand">SalfaNet RADIUS<small>ISP Billing &amp; Management</small></div>
+    </div>
+    <nav class="sb-body" id="sbNav"></nav>
+    <div class="sb-foot">
+      <div class="av" id="sbAva" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff">SA</div>
+      <div class="grow ell">
+        <div style="font-weight:600;font-size:13px;line-height:1.2">Super Admin</div>
+        <div class="sb-ver">v5.21.0 · Modern UI</div>
+      </div>
+      <button class="btn btn-ghost btn-icon" style="width:32px;height:32px" title="Keluar" aria-label="Keluar" onclick="doLogout()"></button>
+    </div>
+  </aside>
+  <div class="sb-ov" id="sbOv" hidden></div>
+
+  <div class="main">
+    <header class="tb">
+      <button class="tb-btn" id="menuBtn" aria-label="Buka menu"></button>
+      <div class="crumb" id="crumb"></div>
+      <div class="grow"></div>
+      <div class="tb-search" id="tbSearchWrap">
+        <input class="inp" id="tbSearch" type="text" placeholder="Cari halaman, pelanggan, voucher…" aria-label="Pencarian cepat">
+        <span class="kbd">Ctrl K</span>
+      </div>
+      <button class="tb-btn" id="themeBtn" aria-label="Ganti tema" title="Ganti tema terang/gelap"></button>
+      <button class="tb-btn" id="bellBtn" aria-label="Notifikasi" title="Notifikasi"></button>
+      <button id="avaBtn" style="border-radius:50%;flex:none" aria-label="Menu pengguna" title="Super Admin">
+        <div class="av" style="background:linear-gradient(135deg,#8b5cf6,#6366f1);color:#fff">SA</div>
+      </button>
+    </header>
+    <main id="page" class="page"></main>
+  </div>
+</div>
+
+<div id="dlgWrap"></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="printArea"></div>
+
+<script src="js/01-icons.js"></script>
+<script src="js/02-seed-data.js"></script>
+<script src="js/03-toast.js"></script>
+<script src="js/04-navigation.js"></script>
+<script src="js/05-hotspot.js"></script>
+<script src="js/06-reports.js"></script>
+</body>
+</html>
